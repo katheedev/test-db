@@ -1,0 +1,17 @@
+{
+  "name": "hostinger-mysql-connectivity-tester",
+  "version": "1.0.0",
+  "description": "Express UI app to test Hostinger MySQL connectivity",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts.build.js",
+    "start": "node dist/server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.3"
+  }
+}
