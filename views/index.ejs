@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostinger DB Connectivity Tester</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Hostinger MySQL Connectivity Tester</h1>
+      <p class="subtitle">
+        Fill your Hostinger MySQL credentials and test connection from this Node.js app.
+      </p>
+
+      <form method="POST" action="/test-connection" class="card">
+        <label>Host</label>
+        <input name="host" required value="<%= config.host %>" placeholder="srv1234.hstgr.io" />
+
+        <label>Port</label>
+        <input name="port" required value="<%= config.port %>" placeholder="3306" />
+
+        <label>User</label>
+        <input name="user" required value="<%= config.user %>" placeholder="u123456789_myuser" />
+
+        <label>Password</label>
+        <input name="password" type="password" required value="<%= config.password %>" />
+
+        <label>Database Name</label>
+        <input name="database" required value="<%= config.database %>" placeholder="u123456789_mydb" />
+
+        <label class="checkbox-label">
+          <input type="checkbox" name="ssl" <%= config.ssl ? 'checked' : '' %> />
+          Enable SSL (recommended for remote MySQL)
+        </label>
+
+        <button type="submit">Test Connection</button>
+      </form>
+
+      <% if (error) { %>
+      <section class="result error">
+        <h2><%= error.message %></h2>
+        <pre><%= error.details %></pre>
+      </section>
+      <% } %>
+
+      <% if (result) { %>
+      <section class="result success">
+        <h2><%= result.message %></h2>
+        <p><strong>Current Database:</strong> <%= result.currentDatabase %></p>
+        <p><strong>Server Time:</strong> <%= result.serverTime %></p>
+        <p><strong>Tables found:</strong> <%= result.tables.length %></p>
+      </section>
+      <% } %>
+
+      <section class="tips">
+        <h3>Common Hostinger Troubleshooting</h3>
+        <ul>
+          <li>Allow your server IP in Hostinger <strong>Remote MySQL</strong> access list.</li>
+          <li>Use full Hostinger DB host (not localhost).</li>
+          <li>Confirm username and database prefixes exactly match panel values.</li>
+          <li>Try SSL enabled if plain TCP fails.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
